@@ -1,0 +1,44 @@
+# n11.com search test data
+# Edit freely - no code changes needed
+
+term_pools:
+  popular:
+    - laptop
+    - telefon
+    - kulaklık
+    - tablet
+    - monitor
+  turkish_chars:
+    - çep telefonu
+    - büyük çanta
+    - gömlek
+    - şarj aleti
+  multi_word:
+    - gaming laptop
+    - kablosuz mouse
+    - bluetooth kulaklık
+  no_result:
+    - xyzabc123nonsense
+    - qwerty98765invalid
+  single_char:
+    - a
+  long_query:
+    - apple macbook pro 16 inç m3 max 1tb
+
+sort_pools:
+  all:
+    - PRICE_LOW
+    - PRICE_HIGH
+    - SALES_VOLUME
+    - REVIEWS
+    - NEWEST
+  price:
+    - PRICE_LOW
+    - PRICE_HIGH
+
+filter_pools:
+  processor:
+    - Intel Core i7
+    - Intel Core i5
+    - Amd Ryzen 7
+    - Intel Core i9

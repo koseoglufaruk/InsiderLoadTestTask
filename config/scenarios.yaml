@@ -1,0 +1,93 @@
+# Load test scenarios - data-driven definitions
+# Add a new scenario = add a new YAML entry. No code changes needed.
+#
+# Schema:
+#   name:        unique identifier (used in Locust stats)
+#   type:        "search" | "journey"
+#   weight:      relative execution probability (higher = more frequent)
+#   spec:        scenario-specific parameters
+#
+# Search spec fields (all optional except term_pool):
+#   term_pool:   key from test_data.yaml -> term_pools
+#   sort_pool:   key from test_data.yaml -> sort_pools (random pick)
+#   filter_pool: key from test_data.yaml -> filter_pools (random pick)
+#   page_range:  [min, max] inclusive (random pick)
+#   validate:    "has_results" | "no_results"
+#
+# Journey spec fields:
+#   steps:       list of step objects (action: homepage|search + search params)
+
+scenarios:
+  - name: S1_basic_search
+    type: search
+    weight: 3
+    spec:
+      term_pool: popular
+      validate: has_results
+
+  - name: S2_empty_search
+    type: search
+    weight: 1
+    spec:
+      term_pool: no_result
+      validate: no_results
+
+  - name: S3_turkish_search
+    type: search
+    weight: 2
+    spec:
+      term_pool: turkish_chars
+      validate: has_results
+
+  - name: S4_pagination_search
+    type: search
+    weight: 2
+    spec:
+      term_pool: popular
+      page_range: [2, 5]
+      validate: has_results
+
+  - name: S5_sorted_search
+    type: search
+    weight: 2
+    spec:
+      term_pool: popular
+      sort_pool: all
+      validate: has_results
+
+  - name: S6_filtered_search
+    type: search
+    weight: 2
+    spec:
+      term_pool: popular
+      filter_pool: processor
+      validate: has_results
+
+  - name: S7_combined_search
+    type: search
+    weight: 1
+    spec:
+      term_pool: popular
+      sort_pool: all
+      page_range: [1, 5]
+      filter_pool: processor
+      validate: has_results
+
+  - name: S8_user_journey
+    type: journey
+    weight: 2
+    spec:
+      steps:
+        - action: homepage
+        - action: search
+          term_pool: popular
+          validate: has_results
+        - action: search
+          term_pool: popular
+          sort_pool: all
+          validate: has_results
+        - action: search
+          term_pool: popular
+          sort_pool: all
+          page_range: [2, 5]
+          validate: has_results
